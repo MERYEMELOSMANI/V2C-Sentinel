@@ -7,11 +7,23 @@ V2C-Sentinel is a replay-based research prototype for studying two alert levels 
 
 The research question is: **How do immediate local warnings and budget-limited cloud confirmations differ in timeliness, false-alert burden, and communication demand?**
 
-## Evidence boundary
+## Revised manuscript and results
 
-Both classifiers run on the development computer. The project replays communication delay from CICV5G; it does not deploy a cloud service or control a physical vehicle. The current evaluation contains one attack episode and one normal recording in each of the development and test splits. Results are therefore a reproducible case study, not a population-level performance estimate.
+*V2C-Sentinel: Evaluating Selective Confirmation for CAN Intrusion Detection* is an unpublished manuscript by **Meryem EL OSMANI** and **Nissrine BESTOUT**, supervised by **Prof. Asmaa BERDIGH** and **Prof. Khalid EL YASSINI**. The revised manuscript is private.
 
-## Canonical workflow
+The retrospective replay pooled four development episodes, four evaluation episodes already familiar to the researchers, and one challenge episode from an excluded family. Clean-traffic counts come from a separate 1.610769 hours of recordings. Both classifiers ran locally. Recorded communication delays were applied during replay.
+
+| Output | Attack episodes detected (of 9) | False-positive frames on clean traffic |
+|---|---:|---:|
+| Logistic-regression warning | 5 | 109,745 |
+| Random forest alone | 5 | 188 |
+| Confirmation requiring both classifiers | 3 | 1 |
+
+Requiring agreement reduced false confirmations and missed episodes that either classifier could detect on its own. Local warnings continued throughout. In the four evaluation episodes, unrestricted remote confirmation met the 150 ms deadline in two cases at the primary trace alignment and one after a half-trace shift. A local cascade reproduced the filtering, so these results establish no advantage specific to cloud placement.
+
+The [replay summary](results/confirmation_extension_20261015/summary.csv) contains the aggregate counts. For the table, sum `detected` over `development`, `evaluation`, and `challenge` for each local scenario. Read `false_raw` from its separate `clean` row. The timing comparison uses `timely_150` for `evaluation` / `remote_all`. Each trace alignment replays the same episodes.
+
+## Earlier prototype workflow
 
 Run commands from the repository root:
 
@@ -22,22 +34,21 @@ python validate_project.py
 python generate_two_level_figures.py
 ```
 
-The first command trains the models and creates `results/tables/all_predictions.csv`. The second command creates the paper's numerical evidence in `results/final_two_level/`. The validator checks saved artifact structure and causal invariants. Figure generation reads only the canonical two-level summary.
+The first command trains the original models and creates `results/tables/all_predictions.csv`. The second command produces the earlier two-level experiment in `results/final_two_level/`, with one attack episode and one normal recording in each of the development and test splits. The validator and figure generator use that experiment's artifacts. The retrospective replay above used separately fitted models and has a separate evidence archive.
 
-## Canonical files
+## Earlier prototype files
 
 | Purpose | File or directory |
 |---|---|
 | Recording-level train/dev/test split | `data/metadata/split_plan.csv` |
 | Model training and predictions | `run_pipeline.py` |
-| Paper experiment | `run_two_level_experiment.py` |
+| Original two-level experiment | `run_two_level_experiment.py` |
 | Result validation | `validate_project.py` |
 | Paper figures | `generate_two_level_figures.py` |
 | Saved models | `models/` |
-| Paper result source of truth | `results/final_two_level/` |
+| Original two-level results | `results/final_two_level/` |
 | Evaluation definition | `paper/evaluation_protocol.md` |
-| Current manuscript | `paper/V2C_Sentinel_IEEE_17_Page_Journal_Draft.docx` |
-| A0 poster | `poster/output/` |
+| Earlier IEEE-style draft | [17-page Word draft](paper/V2C_Sentinel_IEEE_17_Page_Journal_Draft.docx) |
 
 ## Data and features
 
@@ -47,7 +58,8 @@ The CICV5G urban-road n78 trace supplies recorded communication delays. It is ap
 
 ## Result directories
 
-- `results/final_two_level/` contains the only results cited by the current paper.
+- `results/confirmation_extension_20261015/summary.csv` contains aggregate results from the revised manuscript's retrospective replay. The full later evidence archive remains separate.
+- `results/final_two_level/` contains the earlier prototype's two-level results.
 - `results/final/` is reserved for a clean rerun of the supplementary unified-policy experiment.
 - `results/cloud_confirmation/` is reserved for the supplementary cloud-confirmation experiment.
 - `legacy/` and `results/legacy_mixed_outputs/` contain historical material and must not be cited as current evidence.

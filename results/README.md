@@ -2,7 +2,8 @@
 
 | Directory | Status | Use |
 |---|---|---|
-| `final_two_level/` | Canonical | Numerical source for the current paper and poster |
+| [confirmation_extension_20261015/summary.csv](confirmation_extension_20261015/summary.csv) | Revised manuscript | Aggregate retrospective replay results by cohort, scenario, and trace alignment |
+| `final_two_level/` | Original two-level experiment | Numerical source for the earlier prototype study and poster |
 | `tables/all_predictions.csv` | Canonical generated input | Per-message predictions consumed by the two-level replay |
 | `benchmarks/` | Context only | Development-machine latency and model-size measurements |
 | `final/` | Reserved | Output of a future clean unified-policy rerun |
